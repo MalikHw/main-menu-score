@@ -87,3 +87,18 @@ static Bounty describe(PlayerObject* player) {
 static std::string scoreText() {
     return fmt::format("score: {}", Mod::get()->getSavedValue<int>("score", 0));
 }
+
+class $modify(MenuLayer) {
+    bool init() {
+        if (!MenuLayer::init()) return false;
+
+        auto win = CCDirector::get()->getWinSize();
+        auto label = CCLabelBMFont::create(scoreText().c_str(), "goldFont.fnt");
+        label->setAnchorPoint({ 1.f, 1.f });
+        label->setPosition({ win.width - 8.f, win.height - 6.f });
+        label->setScale(.7f);
+        label->setID("score-label"_spr);
+        this->addChild(label, 10);
+        return true;
+    }
+};
