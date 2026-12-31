@@ -19,6 +19,47 @@ static const std::vector<Bounty> bounties = {
     { IconType::Cube, 1, 3, 12, NONE },
 };
 
+class $modify(IconPlayer, PlayerObject) {
+    struct Fields {
+        int cube = 1, ship = 1, ball = 1, bird = 1;
+        int dart = 1, robot = 1, spider = 1, swing = 1;
+    };
+
+    void updatePlayerFrame(int frame) {
+        PlayerObject::updatePlayerFrame(frame);
+        m_fields->cube = frame;
+    }
+    void updatePlayerShipFrame(int frame) {
+        PlayerObject::updatePlayerShipFrame(frame);
+        m_fields->ship = frame;
+    }
+    void updatePlayerRollFrame(int frame) {
+        PlayerObject::updatePlayerRollFrame(frame);
+        m_fields->ball = frame;
+    }
+    void updatePlayerBirdFrame(int frame) {
+        PlayerObject::updatePlayerBirdFrame(frame);
+        m_fields->bird = frame;
+    }
+    void updatePlayerDartFrame(int frame) {
+        PlayerObject::updatePlayerDartFrame(frame);
+        m_fields->dart = frame;
+    }
+    void updatePlayerSwingFrame(int frame) {
+        PlayerObject::updatePlayerSwingFrame(frame);
+        m_fields->swing = frame;
+    }
+    // fuck inline
+    void createRobot(int frame) {
+        PlayerObject::createRobot(frame);
+        m_fields->robot = frame;
+    }
+    void createSpider(int frame) {
+        PlayerObject::createSpider(frame);
+        m_fields->spider = frame;
+    }
+};
+
 static int colorId(ccColor3B const& color) {
     for (int i = 0; i <= 106; i++) {
         if (ccc3BEqual(GameManager::get()->colorForIdx(i), color)) return i;
