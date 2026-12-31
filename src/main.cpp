@@ -26,6 +26,23 @@ static int colorId(ccColor3B const& color) {
     return -2;
 }
 
+static Bounty describe(PlayerObject* player) {
+    auto f = static_cast<IconPlayer*>(player)->m_fields.self();
+    Bounty b { IconType::Cube, f->cube, 0, 0, NONE };
+
+    if (player->m_isShip) { b.type = IconType::Ship; b.icon = f->ship; }
+    else if (player->m_isBall) { b.type = IconType::Ball; b.icon = f->ball; }
+    else if (player->m_isBird) { b.type = IconType::Ufo; b.icon = f->bird; }
+    else if (player->m_isDart) { b.type = IconType::Wave; b.icon = f->dart; }
+    else if (player->m_isRobot) { b.type = IconType::Robot; b.icon = f->robot; }
+    else if (player->m_isSpider) { b.type = IconType::Spider; b.icon = f->spider; }
+    else if (player->m_isSwing) { b.type = IconType::Swing; b.icon = f->swing; }
+    b.col1 = colorId(player->m_playerColor1);
+    b.col2 = colorId(player->m_playerColor2);
+    if (player->m_hasGlow) { b.glow = colorId(player->m_hasCustomGlowColor ? player->m_glowColor : player->m_playerColor2); }
+    return b;
+}
+
 static std::string scoreText() {
     return fmt::format("score: {}", Mod::get()->getSavedValue<int>("score", 0));
 }
