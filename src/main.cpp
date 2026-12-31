@@ -25,3 +25,7 @@ static int colorId(ccColor3B const& color) {
     }
     return -2;
 }
+
+static std::string scoreText() {
+    return fmt::format("score: {}", Mod::get()->getSavedValue<int>("score", 0));
+}
