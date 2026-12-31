@@ -7,13 +7,13 @@
         "ios": "2.2091"
     },
     "version": "1.0.0",
-    "id": "GEODE-AUTHOR-NAME.GEODE-PROJECT-NAME",
-    "name": "GEODE-PROJECT-NAME",
-    "developer": "GEODE-AUTHOR-NAME",
+    "id": "MalikHw.main-menu-score",
+    "name": "main-menu-score",
+    "developer": "MalikHw",
     "description": "desc.",
     "tags": ["offline", "utility"],
     "links": {
-        "source": "https://github.com/GEODE-AUTHOR-NAME/GEODE-PROJECT-NAME",
+        "source": "https://github.com/MalikHw/main-menu-score",
         "community": "https://discord.gg/G9bZ92eg2n"
     },
     "settings": {}
