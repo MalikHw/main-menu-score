@@ -6,3 +6,15 @@
 using namespace geode::prelude;
 
 constexpr int SKIP_TS = -1;
+
+struct Bounty {
+    IconType type;
+    int icon;
+    int col1;
+    int col2;
+    int glow;
+};
+
+static const std::vector<Bounty> bounties = {
+    { IconType::Cube, 1, 3, 12, NONE },
+};
