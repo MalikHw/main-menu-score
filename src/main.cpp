@@ -18,3 +18,10 @@ struct Bounty {
 static const std::vector<Bounty> bounties = {
     { IconType::Cube, 1, 3, 12, NONE },
 };
+
+static int colorId(ccColor3B const& color) {
+    for (int i = 0; i <= 106; i++) {
+        if (ccc3BEqual(GameManager::get()->colorForIdx(i), color)) return i;
+    }
+    return -2;
+}
