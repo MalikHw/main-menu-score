@@ -102,3 +102,42 @@ class $modify(MenuLayer) {
         return true;
     }
 };
+
+class $modify(MenuGameLayer) {
+    void destroyPlayer() {
+        auto player = m_playerObject;
+        auto menu = this->getParent();
+        if (!player || !player->isVisible() || !player->getParent() || !menu) {
+            return MenuGameLayer::destroyPlayer();
+        }
+
+        auto info = describe(player);
+        auto world = player->getParent()->convertToWorldSpace(player->getPosition());
+        MenuGameLayer::destroyPlayer();
+        int points = 10;
+        for (auto const& b : bounties) {
+            if (b.type == info.type && b.icon == info.icon && b.col1 == info.col1
+                && b.col2 == info.col2 && b.glow == info.glow) {
+                points = 20;
+                break;
+            }
+        }
+
+        auto mod = Mod::get();
+        mod->setSavedValue("score", mod->getSavedValue<int>("score", 0) + points);
+        if (auto label = static_cast<CCLabelBMFont*>(menu->getChildByID("score-label"_spr))) {
+            label->setString(scoreText().c_str());
+        }
+
+        auto pop = CCLabelBMFont::create(fmt::format("+{}", points).c_str(), "bigFont.fnt");
+        pop->setPosition(menu->convertToNodeSpace(world));
+        pop->setScale(.6f);
+        if (points == 20) pop->setColor({ 255, 220, 50 });
+        menu->addChild(pop, 11);
+        pop->runAction(CCSequence::create(
+            CCSpawn::create( CCMoveBy::create(.8f, { 0.f, 40.f }), CCFadeOut::create(.8f), nullptr ),
+            CCRemoveSelf::create(),
+            nullptr
+        ));
+    }
+};
