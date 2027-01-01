@@ -16,7 +16,7 @@ struct Bounty {
 };
 
 static const std::vector<Bounty> bounties = {
-    { IconType::Cube, 1, 3, 12, NONE },
+    { IconType::Cube, 1, 3, 12, SKIP_TS },
 };
 
 class $modify(IconPlayer, PlayerObject) {
@@ -69,7 +69,7 @@ static int colorId(ccColor3B const& color) {
 
 static Bounty describe(PlayerObject* player) {
     auto f = static_cast<IconPlayer*>(player)->m_fields.self();
-    Bounty b { IconType::Cube, f->cube, 0, 0, NONE };
+    Bounty b { IconType::Cube, f->cube, 0, 0, SKIP_TS };
 
     if (player->m_isShip) { b.type = IconType::Ship; b.icon = f->ship; }
     else if (player->m_isBall) { b.type = IconType::Ball; b.icon = f->ball; }
